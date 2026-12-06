@@ -80,4 +80,19 @@ export const websiteProjects: IWebsiteProject[] = [
 		url: "https://thiagopereiraufv.github.io/extractify",
 		name: "Extractify",
 	},
+	{ url: "https://notadealuguel.com", name: "Nota de Aluguel" },
+	{ url: "https://consolai.app", name: "ConsolAI" },
+	{ url: "https://vagou.dev.br", name: "Vagou" },
+	{
+		url: "https://thiagopereiraufv.github.io/stellar-odyssey",
+		name: "Stellar Odyssey",
+	},
+	{
+		url: "https://thiagopereiraufv.github.io/backrooms-infinite-nightmares",
+		name: "Backrooms: Infinite Nightmares",
+	},
+	{
+		url: "https://thiagopereiraufv.github.io/doom-eternal-nightmare",
+		name: "Doom: Eternal Nightmare",
+	},
 ];
