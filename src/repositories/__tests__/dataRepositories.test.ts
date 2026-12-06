@@ -122,6 +122,15 @@ describe('GithubRepository', () => {
       expect(mockApiService.getUserRepos).toHaveBeenCalledWith('testuser');
     });
 
+    it('should exclude archived repositories', async () => {
+      const archivedRepo = { ...mockGithubRepo, id: 2, name: 'old-repo', archived: true };
+      mockApiService.getUserRepos.mockResolvedValue({ data: [mockGithubRepo, archivedRepo] });
+
+      const result = await repository.getGithubUserRepos('testuser');
+
+      expect(result).toEqual([mockGithubRepo]);
+    });
+
     it('should return error when API call fails', async () => {
       const error = { message: 'Repos not found', status: 404 };
       mockApiService.getUserRepos.mockResolvedValue({ error });

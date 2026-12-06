@@ -57,14 +57,14 @@ export class GithubRepository implements IGithubRepository {
 
   async getGithubUserRepos(username: string) {
     const result = await this.apiService.getUserRepos(username);
-    
+
     if (result.error) {
       return {
         error: result.error
       } as const;
     }
 
-    return result.data!;
+    return result.data!.filter((repo) => !repo.archived);
   }
 
   async getGithubRawFile(fileData: IGetGithubRawFileProps) {
